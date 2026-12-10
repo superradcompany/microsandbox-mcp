@@ -20,13 +20,14 @@
     "test:e2e:restore": "npm run build && node tests/e2e-restore.mjs"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.29.0",
+    "@modelcontextprotocol/server": "^2.4.0",
     "microsandbox": "^0.8.4",
     "zod": "^4.3.6"
   },
   "devDependencies": {
     "typescript": "^5.8.0",
-    "@types/node": "^22.0.0"
+    "@types/node": "^22.0.0",
+    "@modelcontextprotocol/client": "^2.4.0"
   },
   "engines": {
     "node": ">=22"

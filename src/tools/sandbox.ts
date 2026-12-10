@@ -2,7 +2,7 @@ import { setDuration, sandboxStatus, startSandbox, type SandboxHandle } from "..
 import fs from "node:fs";
 import path from "node:path";
 
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
 import { Sandbox } from "microsandbox";
 

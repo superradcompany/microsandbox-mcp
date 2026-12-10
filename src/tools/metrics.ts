@@ -1,5 +1,5 @@
 import { connectSandbox } from "../utils/sdk-compat.js";
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
 import { allSandboxMetrics, Sandbox } from "microsandbox";
 
