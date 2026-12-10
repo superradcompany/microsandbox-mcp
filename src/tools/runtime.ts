@@ -1,4 +1,4 @@
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { McpServer } from "@modelcontextprotocol/server";
 import { ensureRuntime, isRuntimeInstalled } from "microsandbox";
 
 import { getServerConfig } from "../config.js";

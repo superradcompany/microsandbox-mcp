@@ -6,7 +6,7 @@ Give your AI agents sandboxes. This MCP server connects any AI agent to [microsa
 
 ## Installation
 
-Run the server with `npx -y microsandbox-mcp` using stdio transport.
+Run the server with `npx -y microsandbox-mcp` using stdio transport (default). To serve MCP over HTTP instead, see [HTTP Transport](#http-transport).
 
 <details>
 <summary><b>Claude Code</b></summary>
@@ -120,6 +120,26 @@ For any MCP client that supports stdio transport:
 }
 ```
 </details>
+
+## HTTP Transport
+
+Besides stdio, the server can serve MCP over Streamable HTTP at `/mcp`. Select it with a flag or environment variable:
+
+```bash
+npx -y microsandbox-mcp --transport http --port 3000
+# or
+MICROSANDBOX_MCP_TRANSPORT=http MICROSANDBOX_MCP_HTTP_PORT=3000 npx -y microsandbox-mcp
+```
+
+| Flag | Environment variable | Default | Description |
+|------|----------------------|---------|-------------|
+| `--transport` | `MICROSANDBOX_MCP_TRANSPORT` | `stdio` | `stdio` or `http` |
+| `--host` | `MICROSANDBOX_MCP_HTTP_HOST` | `127.0.0.1` | Bind address |
+| `--port` | `MICROSANDBOX_MCP_HTTP_PORT` | `3000` | Listen port |
+
+Clients connect to `http://127.0.0.1:3000/mcp`. The server answers requests with a `Host` or `Origin` header that is not localhost with `403`, which guards against DNS rebinding. The endpoint has no authentication, so anyone who can reach it can run sandbox operations. Keep the default localhost bind unless you put it behind an authenticating proxy.
+
+Protocol revision: the HTTP transport serves MCP revision 2026-07-28 to clients that negotiate it and 2025-era clients statelessly. The stdio transport negotiates revision 2025-11-25.
 
 ## Available Tools
 
