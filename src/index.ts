@@ -14,7 +14,7 @@ import { registerSshTools } from "./tools/ssh.js";
 
 const server = new McpServer({
   name: "microsandbox",
-  version: "0.8.5",
+  version: "0.8.7",
 });
 
 registerResources(server);
