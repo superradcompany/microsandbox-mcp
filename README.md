@@ -275,7 +275,7 @@ Use `snapshotBase` for a dependent archive. Host resources are not inherited: su
 
 | Env var | Default | Description |
 | ------- | ------- | ----------- |
-| `MICROSANDBOX_MCP_HOST_PATHS` | current working directory | Colon-separated allowlist for bind mounts, host copy, snapshot save/load, and other host path operations |
+| `MICROSANDBOX_MCP_HOST_PATHS` | current working directory | Path-delimiter-separated allowlist (`:` on POSIX, `;` on Windows) for bind mounts, host copy, snapshot save/load, and other host path operations |
 | `MICROSANDBOX_MCP_HOST_PATH_POLICY` | `allowlist` | Set to `unrestricted` to allow any host path |
 | `MICROSANDBOX_MCP_ENABLE_DANGEROUS` | `0` | Enables future dangerous operations; destructive cache operations still require explicit `confirm: true` |
 | `MICROSANDBOX_MCP_MAX_OUTPUT_BYTES` | `1048576` | Default cap for command output, logs, and file reads |
