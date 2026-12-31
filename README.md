@@ -1,8 +1,8 @@
 # microsandbox-mcp
 
-Give your AI agents sandboxes. This MCP server connects any AI agent to [microsandbox](https://github.com/microsandbox/microsandbox) — letting them create fast lightweight sandboxes, execute code, manage files, and monitor resources.
+Give your AI agents sandboxes. This MCP server connects any AI agent to [microsandbox](https://microsandbox.dev) (cloud and local microVMs) — letting them create hardware-isolated sandboxes, execute code, manage files, and monitor resources.
 
-**[Documentation](https://docs.microsandbox.dev)** | **[npm Package](https://www.npmjs.com/package/microsandbox-mcp)** | **[GitHub](https://github.com/microsandbox/microsandbox)**
+**[Website](https://microsandbox.dev)** | **[Documentation](https://docs.microsandbox.dev)** | **[npm Package](https://www.npmjs.com/package/microsandbox-mcp)** | **[GitHub](https://github.com/superradcompany/microsandbox)**
 
 ## Installation
 
@@ -322,7 +322,7 @@ node dist/index.js
 
 ## Links
 
-- [microsandbox](https://github.com/microsandbox/microsandbox) — The microVM sandbox runtime
+- [microsandbox](https://github.com/superradcompany/microsandbox) — The microVM sandbox runtime
 - [Documentation](https://docs.microsandbox.dev) — Guides and API reference
 - [Agent Skills](https://github.com/superradcompany/skills) — Teach agents to use microsandbox without MCP
 
