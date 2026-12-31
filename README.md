@@ -2,7 +2,9 @@
 
 Give your AI agents sandboxes. This MCP server connects any AI agent to [microsandbox](https://microsandbox.dev) (cloud and local microVMs) — letting them create hardware-isolated sandboxes, execute code, manage files, and monitor resources.
 
-**[Website](https://microsandbox.dev)** | **[Documentation](https://docs.microsandbox.dev)** | **[npm Package](https://www.npmjs.com/package/microsandbox-mcp)** | **[GitHub](https://github.com/superradcompany/microsandbox)**
+[![microsandbox-mcp MCP server](https://glama.ai/mcp/servers/superradcompany/microsandbox-mcp/badges/score.svg)](https://glama.ai/mcp/servers/superradcompany/microsandbox-mcp)
+
+**[Website](https://microsandbox.dev)** | **[Documentation](https://docs.microsandbox.dev)** | **[npm Package](https://www.npmjs.com/package/microsandbox-mcp)** | **[Glama](https://glama.ai/mcp/servers/superradcompany/microsandbox-mcp)** | **[GitHub](https://github.com/superradcompany/microsandbox)**
 
 ## Installation
 
