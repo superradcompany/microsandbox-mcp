@@ -112,10 +112,12 @@ test("restore enforces host policy for archives, bases, mounts and sockets", asy
   const outside = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), "mcp-restore-outside-")));
   const oldPaths = process.env.MICROSANDBOX_MCP_HOST_PATHS;
   const oldPolicy = process.env.MICROSANDBOX_MCP_HOST_PATH_POLICY;
+  const previousCwd = process.cwd();
   process.env.MICROSANDBOX_MCP_HOST_PATHS = root;
   process.env.MICROSANDBOX_MCP_HOST_PATH_POLICY = "allowlist";
   resetServerConfigForTests();
   t.after(() => {
+    process.chdir(previousCwd);
     for (const [key, value] of [["MICROSANDBOX_MCP_HOST_PATHS", oldPaths], ["MICROSANDBOX_MCP_HOST_PATH_POLICY", oldPolicy]]) {
       if (value === undefined) delete process.env[key]; else process.env[key] = value;
     }
@@ -143,9 +145,7 @@ test("restore enforces host policy for archives, bases, mounts and sockets", asy
   // A bare filename, including a symlink to a denied file, is still a host path.
   const link = path.join(root, "state.msnap");
   fs.symlinkSync(denied, link);
-  const previousCwd = process.cwd();
   process.chdir(root);
-  t.after(() => process.chdir(previousCwd));
   assert.equal((await handler({ name: "child", snapshot: "state.msnap" })).isError, true);
   assert.equal(restores, 0);
   const allowed = path.join(root, "allowed.msnap");

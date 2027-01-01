@@ -52,7 +52,7 @@ function parseHostPathPolicy(value: string | undefined): "allowlist" | "unrestri
 }
 
 function parseHostPaths(value: string | undefined): string[] {
-  const rawPaths = value && value.trim().length > 0 ? value.split(":") : [process.cwd()];
+  const rawPaths = value && value.trim().length > 0 ? value.split(path.delimiter) : [process.cwd()];
   return rawPaths
     .map((entry) => entry.trim())
     .filter((entry) => entry.length > 0)
